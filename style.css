@@ -1,0 +1,18 @@
+.contenedor{
+    display: flex;
+    flex-direction: column;
+}
+
+.caja{
+    display: flex;
+    flex-direction: row;
+}
+
+.contenedor input{
+    flex: 1;
+    width: 100%;
+}
+
+.contenedor label{
+    flex-basis: 60px;
+}
