@@ -1,18 +1,108 @@
+:root{
+    --bg-start: #e8f0ff;
+    --bg-end: #f7fbff;
+    --panel: #ffffff;
+    --text: #1f2a37;
+    --muted: #4b5563;
+    --line: #d4deec;
+    --primary: #0f6fec;
+    --primary-hover: #0b5ccc;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    background: linear-gradient(140deg, var(--bg-start), var(--bg-end));
+    display: grid;
+    place-items: center;
+}
+
+h1{
+    margin: 0 0 0px 0;
+    text-align: center;
+}
+
 .contenedor{
+    width: min(560px, 95vw);
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: 0 10px 30px rgba(20, 42, 76, 0.12);
     display: flex;
     flex-direction: column;
+    gap: 12px;
 }
 
 .caja{
     display: flex;
     flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.contenedor label{
+    flex-basis: 90px;
+    font-weight: 600;
+    color: var(--muted);
 }
 
 .contenedor input{
     flex: 1;
     width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
 }
 
-.contenedor label{
-    flex-basis: 60px;
+.contenedor input:focus,
+#area:focus{
+    outline: 2px solid rgba(15, 111, 236, 0.2);
+    border-color: var(--primary);
+}
+
+#btnEvaluar{
+    margin-top: 2px;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 14px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#btnEvaluar:hover{
+    background: var(--primary-hover);
+}
+
+#area{
+    width: 100%;
+    min-height: 90px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    resize: vertical;
+    font-size: 14px;
+    background: #fafdff;
+}
+
+@media (max-width: 540px){
+    .caja{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contenedor label{
+        flex-basis: auto;
+    }
 }
