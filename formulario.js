@@ -1,47 +1,116 @@
 function evaluar(){
     const nombre = document.getElementById("cajaNombre").value.trim();
-    const genero = document.getElementById("cajaGenero").value.trim().toLowerCase();
+    const género = document.getElementById("cajaGenero").value.trim().toLowerCase();
     const edad = Number(document.getElementById("cajaEdad").value);
 
     /*
-    if(condicion){
-        Instrucciones de codigo en caso que sea verdadera la condicion
+    if(condición){
+        Instrucciones de código en caso que sea verdadera la condición
     }
     else{
-        Instrucciones de codigo en caso que sea falso
+        Instrucciones de código en caso que sea falso
     }
     */
 
-    if(nombre === "" || genero === "" || Number.isNaN(edad) || edad < 0){
-        alert("Completa nombre, genero y edad con datos validos.");
-        document.getElementById("area").value = "Completa nombre, genero y edad con datos validos.";
+    if(nombre === "" || género === "" || Number.isNaN(edad) || edad < 0){
+        alert("Completa nombre, género y edad con datos válidos.");
+        document.getElementById("area").value = "Completa nombre, género y edad con datos válidos.";
     }
     else{
-        let categoria = "";
+        let categoría = "";
 
         if(edad < 11){
-            categoria = "niño";
+            categoría = "niño";
         }
         else if(edad >= 12 && edad <= 18){
-            categoria = "adolescente";
+            categoría = "adolescente";
         }
         else if(edad > 18 && edad <= 59){
-            categoria = "adulto";
+            categoría = "adulto";
         }
         else if(edad > 59){
-            categoria = "adulto mayor";
+            categoría = "adulto mayor";
         }
         else{
-            categoria = "no hay categoria definida para los 11 años";
+            categoría = "no hay categoría definida para los 11 años";
         }
 
-        const mensaje = "Nombre: " + nombre + ", genero: " + genero + ", categoria: " + categoria + ".";
+        const mensaje = "Nombre: " + nombre + ", género: " + género + ", categoría: " + categoría + ".";
         alert(mensaje);
         document.getElementById("area").value = mensaje;
     }
 }
 
-//Crear un variable en javascript que represente al boton.
-var btnEvaluar = document.getElementById("btnEvaluar");
-//Relacionar a travert de un evento clik el boton con la funcion.
+// Crear una variable en JavaScript que represente al botón.
+const btnEvaluar = document.getElementById("btnEvaluar");
+// Relacionar a través de un evento click el botón con la función.
 btnEvaluar.addEventListener("click", evaluar);
+
+function evaluarNota(nota){
+    const texto = String(nota).trim().replace(",", ".");
+    const valor = Number(texto);
+
+    if(texto === "" || Number.isNaN(valor)){
+        return "nota inválida";
+    }
+
+    if(valor > 6){
+        return "aprobado";
+    }
+
+    if(valor < 6){
+        return "reprobado";
+    }
+
+    return "nota límite (6)";
+}
+
+function ejecutarEvaluarNota(){
+    const nota = document.getElementById("cajaNota").value;
+    const resultado = evaluarNota(nota);
+    const areaNota = document.getElementById("areaNota");
+    areaNota.value = resultado;
+
+    areaNota.classList.remove("estado-aprobado", "estado-reprobado", "estado-limite", "estado-invalida");
+
+    if(resultado === "aprobado"){
+        areaNota.classList.add("estado-aprobado");
+    }
+    else if(resultado === "reprobado"){
+        areaNota.classList.add("estado-reprobado");
+    }
+    else if(resultado === "nota límite (6)"){
+        areaNota.classList.add("estado-limite");
+    }
+    else{
+        areaNota.classList.add("estado-invalida");
+    }
+}
+
+const btnEvaluarNota = document.getElementById("btnEvaluarNota");
+btnEvaluarNota.addEventListener("click", ejecutarEvaluarNota);
+
+const cajaNombre = document.getElementById("cajaNombre");
+const cajaGenero = document.getElementById("cajaGenero");
+const cajaEdad = document.getElementById("cajaEdad");
+const cajaNota = document.getElementById("cajaNota");
+const area = document.getElementById("area");
+const areaNota = document.getElementById("areaNota");
+
+function limpiarResultadoFormulario(){
+    if(cajaNombre.value.trim() === "" || cajaGenero.value.trim() === "" || cajaEdad.value.trim() === ""){
+        area.value = "";
+    }
+}
+
+function limpiarResultadoNota(){
+    if(cajaNota.value.trim() === ""){
+        areaNota.value = "";
+        areaNota.classList.remove("estado-aprobado", "estado-reprobado", "estado-limite", "estado-invalida");
+    }
+}
+
+cajaNombre.addEventListener("input", limpiarResultadoFormulario);
+cajaGenero.addEventListener("change", limpiarResultadoFormulario);
+cajaEdad.addEventListener("input", limpiarResultadoFormulario);
+cajaNota.addEventListener("input", limpiarResultadoNota);

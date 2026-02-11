@@ -63,29 +63,52 @@ h1{
     font-size: 15px;
 }
 
+.contenedor select{
+    flex: 1;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    background: #ffffff;
+}
+
+#cajaGenero{
+    min-height: 44px;
+    font-size: 16px;
+}
+
 .contenedor input:focus,
-#area:focus{
+#area:focus,
+#areaNota:focus{
     outline: 2px solid rgba(15, 111, 236, 0.2);
     border-color: var(--primary);
 }
 
-#btnEvaluar{
+#btnEvaluar,
+#btnEvaluarNota{
     margin-top: 2px;
     border: none;
-    border-radius: 8px;
+    border-radius: 999px;
     padding: 11px 14px;
-    background: var(--primary);
+    background: linear-gradient(135deg, #59a6ff, #7b8cff);
     color: #ffffff;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 8px 18px rgba(91, 136, 255, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-#btnEvaluar:hover{
-    background: var(--primary-hover);
+#btnEvaluar:hover,
+#btnEvaluarNota:hover{
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px rgba(91, 136, 255, 0.35);
 }
 
-#area{
+#area,
+#areaNota{
     width: 100%;
     min-height: 90px;
     border: 1px solid var(--line);
@@ -94,6 +117,36 @@ h1{
     resize: vertical;
     font-size: 14px;
     background: #fafdff;
+}
+
+#areaNota{
+    min-height: 56px;
+    resize: none;
+    font-weight: 700;
+}
+
+#areaNota.estado-aprobado{
+    background: #eafaf0;
+    border-color: #76d39a;
+    color: #0f6c3c;
+}
+
+#areaNota.estado-reprobado{
+    background: #fff1f1;
+    border-color: #ee9f9f;
+    color: #a42828;
+}
+
+#areaNota.estado-limite{
+    background: #fff8e8;
+    border-color: #f0cc7f;
+    color: #8a6319;
+}
+
+#areaNota.estado-invalida{
+    background: #f4f6f8;
+    border-color: #c7d0da;
+    color: #4a5663;
 }
 
 @media (max-width: 540px){

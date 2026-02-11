@@ -13,15 +13,26 @@
         </div>
         <div class="caja">
             <label>Genero: </label>
-            <input type="text" id="cajaGenero">
+            <select id="cajaGenero">
+                <option value="">Selecciona</option>
+                <option value="masculino">Masculino</option>
+                <option value="femenino">Femenino</option>
+            </select>
         </div>
         <div class="caja">
             <label>Edad: </label>
             <input type="text" id="cajaEdad">
         </div>
         <button id="btnEvaluar">Evaluar</button>
-        <script src="formulario.js"></script>
         <textarea id="area" disabled></textarea>
+        <div class="caja">
+            <label>Nota: </label>
+            <input type="text" id="cajaNota">
+        </div>
+        <button id="btnEvaluarNota">Evaluar nota</button>
+        <textarea id="areaNota" disabled></textarea>
+
+        <script src="formulario.js"></script>
     </div>
 </body>
 </html>
