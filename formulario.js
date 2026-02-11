@@ -1,7 +1,7 @@
 function evaluar(){
-    nombre = document.getElementById("cajaNombre").value;
-    genero = document.getElementById("cajaGenero").value;
-    edad = document.getElementById("cajaEdad").value;
+    const nombre = document.getElementById("cajaNombre").value.trim();
+    const genero = document.getElementById("cajaGenero").value.trim().toLowerCase();
+    const edad = Number(document.getElementById("cajaEdad").value);
 
     /*
     if(condicion){
@@ -12,13 +12,32 @@ function evaluar(){
     }
     */
 
-    if(genero=="masculino"){
-        alert("El formulario de la persona "+nombre+"es de genero masculino");
-        document.getElementById("area").value="El formulario de la persona "+nombre+"es de genero masculino";
+    if(nombre === "" || genero === "" || Number.isNaN(edad) || edad < 0){
+        alert("Completa nombre, genero y edad con datos validos.");
+        document.getElementById("area").value = "Completa nombre, genero y edad con datos validos.";
     }
     else{
-        alert("La edad de la persona de genero femenino es "+edad);
-        document.getElementById("area").value="La edad de la persona de genero femenino es "+edad;
+        let categoria = "";
+
+        if(edad < 11){
+            categoria = "niño";
+        }
+        else if(edad >= 12 && edad <= 18){
+            categoria = "adolescente";
+        }
+        else if(edad > 18 && edad <= 59){
+            categoria = "adulto";
+        }
+        else if(edad > 59){
+            categoria = "adulto mayor";
+        }
+        else{
+            categoria = "no hay categoria definida para los 11 años";
+        }
+
+        const mensaje = "Nombre: " + nombre + ", genero: " + genero + ", categoria: " + categoria + ".";
+        alert(mensaje);
+        document.getElementById("area").value = mensaje;
     }
 }
 
