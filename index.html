@@ -21,16 +21,28 @@
         </div>
         <div class="caja">
             <label>Edad: </label>
-            <input type="text" id="cajaEdad">
+            <input type="number" id="cajaEdad" min="0" step="1">
         </div>
         <button id="btnEvaluar">Evaluar</button>
         <textarea id="area" disabled></textarea>
         <div class="caja">
-            <label>Nota: </label>
-            <input type="text" id="cajaNota">
+            <label>Calificación: </label>
+            <input type="number" id="cajaNota" step="any">
         </div>
         <button id="btnEvaluarNota">Evaluar nota</button>
         <textarea id="areaNota" disabled></textarea>
+        <div class="caja">
+            <label>Número: </label>
+            <input type="number" id="cajaNumero" step="any">
+        </div>
+        <button id="btnEvaluarSigno">Evaluar signo</button>
+        <textarea id="areaSigno" disabled></textarea>
+        <div class="caja">
+            <label>Día (1-7): </label>
+            <input type="number" id="cajaDia" min="1" max="7" step="1">
+        </div>
+        <button id="btnEvaluarDia">Evaluar día</button>
+        <textarea id="areaDia" disabled></textarea>
 
         <script src="formulario.js"></script>
     </div>

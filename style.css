@@ -80,13 +80,17 @@ h1{
 
 .contenedor input:focus,
 #area:focus,
-#areaNota:focus{
+#areaNota:focus,
+#areaSigno:focus,
+#areaDia:focus{
     outline: 2px solid rgba(15, 111, 236, 0.2);
     border-color: var(--primary);
 }
 
 #btnEvaluar,
-#btnEvaluarNota{
+#btnEvaluarNota,
+#btnEvaluarSigno,
+#btnEvaluarDia{
     margin-top: 2px;
     border: none;
     border-radius: 999px;
@@ -101,14 +105,18 @@ h1{
 }
 
 #btnEvaluar:hover,
-#btnEvaluarNota:hover{
+#btnEvaluarNota:hover,
+#btnEvaluarSigno:hover,
+#btnEvaluarDia:hover{
     filter: brightness(1.05);
     transform: translateY(-1px);
     box-shadow: 0 12px 22px rgba(91, 136, 255, 0.35);
 }
 
 #area,
-#areaNota{
+#areaNota,
+#areaSigno,
+#areaDia{
     width: 100%;
     min-height: 90px;
     border: 1px solid var(--line);
@@ -120,6 +128,18 @@ h1{
 }
 
 #areaNota{
+    min-height: 56px;
+    resize: none;
+    font-weight: 700;
+}
+
+#areaSigno{
+    min-height: 56px;
+    resize: none;
+    font-weight: 700;
+}
+
+#areaDia{
     min-height: 56px;
     resize: none;
     font-weight: 700;
@@ -144,6 +164,48 @@ h1{
 }
 
 #areaNota.estado-invalida{
+    background: #f4f6f8;
+    border-color: #c7d0da;
+    color: #4a5663;
+}
+
+#areaSigno.estado-positivo{
+    background: #eafaf0;
+    border-color: #76d39a;
+    color: #0f6c3c;
+}
+
+#areaSigno.estado-negativo{
+    background: #fff1f1;
+    border-color: #ee9f9f;
+    color: #a42828;
+}
+
+#areaSigno.estado-cero{
+    background: #fff8e8;
+    border-color: #f0cc7f;
+    color: #8a6319;
+}
+
+#areaSigno.estado-invalido{
+    background: #f4f6f8;
+    border-color: #c7d0da;
+    color: #4a5663;
+}
+
+#areaDia.estado-semana{
+    background: #eafaf0;
+    border-color: #76d39a;
+    color: #0f6c3c;
+}
+
+#areaDia.estado-fin-semana{
+    background: #fff8e8;
+    border-color: #f0cc7f;
+    color: #8a6319;
+}
+
+#areaDia.estado-invalido{
     background: #f4f6f8;
     border-color: #c7d0da;
     color: #4a5663;
